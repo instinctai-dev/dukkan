@@ -1,0 +1,15 @@
+{
+  "name": "Dukkan — دكان",
+  "short_name": "Dukkan",
+  "description": "WhatsApp-order store manager",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#0d1526",
+  "theme_color": "#0d1526",
+  "icons": [
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
