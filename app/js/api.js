@@ -58,6 +58,7 @@ function sb(token) {
   return {
     get: (p) => req('GET', p),
     post: (p, b) => req('POST', p, b, { Prefer: 'return=representation' }),
+    postMin: (p, b) => req('POST', p, b, { Prefer: 'return=minimal' }),
     patch: (p, b) => req('PATCH', p, b, { Prefer: 'return=representation' }),
     del: (p) => req('DELETE', p),
   };
@@ -99,8 +100,10 @@ function realRepo() {
     },
     async updateOrderStatus(id, status) { return (await authed().patch(`/orders?id=eq.${id}`, { status }))[0]; },
     async placeOrder(order) {
-      const rows = await anon().post('/orders', order);
-      return rows[0];
+      // Anonymous customers can insert but not read orders (RLS), so generate the id client-side.
+      const saved = { ...order, id: rid(), status: 'new', created_at: new Date().toISOString() };
+      await anon().postMin('/orders', { ...order, id: saved.id });
+      return saved;
     },
   };
 }

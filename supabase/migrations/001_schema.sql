@@ -76,3 +76,10 @@ create policy orders_owner_update on public.orders
 create policy orders_public_insert on public.orders
   for insert to anon
   with check (store_id in (select id from public.stores where published = true));
+
+-- Table privileges (RLS above decides which rows each role can touch)
+grant usage on schema public to anon, authenticated;
+grant select on public.stores, public.products to anon;
+grant insert on public.orders to anon;
+grant select, insert, update, delete on public.stores, public.products to authenticated;
+grant select, update on public.orders to authenticated;
